@@ -130,7 +130,9 @@ h1 span{display:block;font-size:clamp(1.85rem,5.4vw,4.25rem);line-height:1.1;let
 .authors{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 26px;margin:24px auto 6px;color:white;font-size:clamp(1rem,1.6vw,1.22rem);font-weight:600}
 .authors a:hover,.credits a:hover{color:white;text-decoration:underline}
 .paper sup{color:#99d5ff;font-weight:bold;line-height:0}
+.affiliation,.footer-institutions{display:flex;justify-content:center;flex-wrap:wrap;gap:3px 24px;text-wrap:balance}
 .affiliation{color:#e5efff;font-size:1.04rem}
+.affiliation sup{margin-right:.2em}
 .credits{font-size:.89rem;color:#c6daf7;margin-top:7px}
 .hero-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;margin-top:24px}
 .hero-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 24px;border-radius:999px;font-size:1rem;font-weight:650;letter-spacing:-.01em;transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease}
@@ -360,19 +362,22 @@ footer .brand{color:var(--accent)}
 <body id="top">
 <header><nav>
 <a class="brand" href="#top"><span aria-hidden="true"><i></i><i></i><i></i></span>PostTrainBench-Pro</a>
-<div><a href="#overview">Overview</a><a href="#protocol">Evaluation Protocol</a><a href="#benchmarks">Benchmarks</a><a href="#progress">Leaderboard</a><a href="#results">Main results</a><a href="#citation">Citation</a><a class="nav-ext" href="PostTrainBench-Pro.pdf" target="_blank" rel="noopener noreferrer">Paper</a><a class="nav-ext" href="https://github.com/jiaruixuan/PostTrainBench-Pro" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+<div><a href="#results">Main results</a><a href="#overview">Overview</a><a href="#protocol">Evaluation Protocol</a><a href="#benchmarks">Benchmarks</a><a href="#progress">Leaderboard</a><a href="#citation">Citation</a><a class="nav-ext" href="PostTrainBench-Pro.pdf" target="_blank" rel="noopener noreferrer">Paper</a><a class="nav-ext" href="https://github.com/jiaruixuan/PostTrainBench-Pro" target="_blank" rel="noopener noreferrer">GitHub</a></div>
 </nav></header>
 <section class="paper" aria-labelledby="paper-title">
 <div id="glows" aria-hidden="true"></div>
 <canvas id="traces" aria-hidden="true"></canvas>
 <h1 id="paper-title"><span>PostTrainBench-Pro</span> How Well Can AI Agents Post-Train Domain-Level Capabilities under Controlled Compute?</h1>
 <p class="authors">
-<span>Zhengxiang Cheng<sup>*</sup></span>
-<span>Ruixuan Jia<sup>*</sup></span>
-<span>Yuanning Feng<sup>*</sup></span>
-<a href="mailto:chenyongchao@mail.tsinghua.edu.cn">Yongchao Chen<sup>†</sup></a>
+<span>Zhengxiang Cheng<sup>1*</sup></span>
+<span>Ruixuan Jia<sup>1*</sup></span>
+<span>Yuanning Feng<sup>1,2*</sup></span>
+<a href="mailto:chenyongchao@mail.tsinghua.edu.cn">Yongchao Chen<sup>1†</sup></a>
 </p>
-<p class="affiliation">College of AI, Tsinghua University</p>
+<p class="affiliation">
+<span><sup>1</sup>College of AI, Tsinghua University</span>
+<span><sup>2</sup>Huazhong University of Science and Technology</span>
+</p>
 <p class="credits"><sup>*</sup> Equal contribution &nbsp;·&nbsp; <sup>†</sup> <a href="mailto:chenyongchao@mail.tsinghua.edu.cn">Corresponding author</a></p>
 <div class="hero-links" role="group" aria-label="Paper and repository links">
 <a class="hero-btn primary" href="PostTrainBench-Pro.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Paper (PDF)</a>
@@ -380,6 +385,14 @@ footer .brand{color:var(--accent)}
 </div>
 </section>
 <main>
+<section id="results">
+<div class="heading"><h2>Main results</h2><button id="how" aria-expanded="false" aria-controls="details">How we score ⓘ</button></div>
+<div id="details" hidden>Each benchmark family contributes equally to its domain score. Tool-use averages BFCL and TauBench. <strong>Mean</strong> averages the scores of three separately trained domain specialists. <strong>Joint</strong> averages one checkpoint’s scores across all three domains. Dark blue highlights the highest agent mean in each chart. Gray bars show baselines.</div>
+<div class="filters"><div id="model" class="seg" role="group" aria-label="Results track or base model"></div></div>
+<p id="context"></p>
+<div id="result-charts"></div>
+</section>
+
 <section id="overview">
 <h2>Overview</h2>
 <p>We introduce <strong>PostTrainBench-Pro</strong>, a benchmark for autonomous language model post-training. Given a base model and a fixed compute budget, each agent prepares training data, runs experiments, and selects a checkpoint for evaluation across Math, Code, or Tool-use.</p>
@@ -436,13 +449,6 @@ footer .brand{color:var(--accent)}
 <p class="caption">Select an agent to hide or show its curve.</p>
 </div>
 </section>
-<section id="results">
-<div class="heading"><h2>Main results</h2><button id="how" aria-expanded="false" aria-controls="details">How we score ⓘ</button></div>
-<div id="details" hidden>Each benchmark family contributes equally to its domain score. Tool-use averages BFCL and TauBench. <strong>Mean</strong> averages the scores of three separately trained domain specialists. <strong>Joint</strong> averages one checkpoint’s scores across all three domains. Dark blue highlights the highest agent mean in each chart. Gray bars show baselines.</div>
-<div class="filters"><div id="model" class="seg" role="group" aria-label="Results track or base model"></div></div>
-<p id="context"></p>
-<div id="result-charts"></div>
-</section>
 
 <section id="citation" aria-labelledby="citation-heading">
 <h2 id="citation-heading">Citation</h2>
@@ -459,7 +465,10 @@ footer .brand{color:var(--accent)}
 <footer>
 <div class="footer-row">
 <a class="brand" href="#top"><span aria-hidden="true"><i></i><i></i><i></i></span>PostTrainBench-Pro</a>
+<div class="footer-institutions">
 <span>College of AI, Tsinghua University</span>
+<span>Huazhong University of Science and Technology</span>
+</div>
 </div>
 <div class="footer-row">
 <span>© 2026 the PostTrainBench-Pro authors</span>
